@@ -1,0 +1,24 @@
+.logo{
+    height: 32px;
+    margin: 16px;
+    background: rgba(255, 255, 255, 0.3);
+
+}
+nz-header{
+    background:white;
+    padding:0px;;
+}
+nz-content{
+    margin:0 16px;
+}
+nz-breadcrumb{
+    margin:16px 0;
+}
+.inne-content{
+    padding:24px;   
+    background: #fff;
+    min-height: 360px;
+}
+nz-footer{
+    text-align: center;
+}

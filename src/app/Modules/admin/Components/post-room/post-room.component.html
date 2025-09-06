@@ -1,0 +1,28 @@
+<div class="room-details-form-container">
+    <nz-form  class="room-details-form" [formGroup]="roomDetailsForm">
+        <div class="form-title">Enter Room details</div>
+        <nz-form-item>
+            <nz-form-control [nzSpan]="16" [nzOffset]="4" nzErrorTip="Please input room name!">
+                <input nz-input formControlName="name" placeholder="Enter room name" />
+            </nz-form-control>
+        </nz-form-item>
+
+         <nz-form-item>
+            <nz-form-control [nzSpan]="16" [nzOffset]="4" nzErrorTip="Please input room type!">
+                <input nz-input formControlName="type" placeholder="Enter room type" />
+            </nz-form-control>
+        </nz-form-item>
+
+         <nz-form-item>
+            <nz-form-control [nzSpan]="16" [nzOffset]="4" nzErrorTip="Please input room price!">
+                <input nz-input formControlName="price" placeholder="Enter room price" />
+            </nz-form-control>
+        </nz-form-item>
+         <nz-form-item>
+            <nz-form-label ng-form-control-item [nzSpan]="4" [nzOffset]="4">
+               <button nz-button nzType="primary" type="submit" (click)="onSubmit()">Save</button>
+            </nz-form-label>
+        </nz-form-item>
+            
+</nz-form>
+</div>

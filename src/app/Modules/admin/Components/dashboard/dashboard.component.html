@@ -1,0 +1,34 @@
+<h2></h2>
+<div class="center-form">
+    <button nz-button nzType="primary" class="post-room-btn" routerLink="/admin/post-room">Post Room</button>
+
+    <div class="room-container">
+        <div class="room-row" *ngFor="let room of Rooms">
+            <nz-card style="width: 300px;margin: 16px;" [nzActions]="[actionEdit,actionDelete]">
+            <nz-skeleton [nzActive]="true" [nzLoading]="false"[nzAvatar]="{size:'large'}">
+             <nz-card-meta [nzAvatar]="avatarTemplate" nzTitle="{{room.name}}" nzDescription="Type:{{room.type}}">
+            </nz-card-meta>
+            <nz-card-meta  style="margin-left:49px;" nzDescription="Price:{{room.price}}">
+            </nz-card-meta>
+          
+            </nz-skeleton>
+            </nz-card>
+            <ng-template #avatarTemplate>
+                <nz-avatar nzSrc="" nzSize="large" nzIcon="user">
+
+                </nz-avatar>
+            </ng-template>
+            <ng-template #actionEdit>
+                <span nz-icon nzType="edit" routerLink="/admin/room/{{room.id}}/edit"></span>
+            </ng-template>
+            <ng-template #actionDelete>
+                <span nz-icon nzType="delete" (click)="deleteRoomById(room.id)"></span>
+            </ng-template>
+        </div>
+
+    </div>
+    <div>
+    <nz-pagination [(nzPageIndex)]="currentPage" [nzTotal]="total" [nzPageSize]="3"
+    (nzPageIndexChange)="pageIndexChange($event)"></nz-pagination>
+    </div>
+</div>

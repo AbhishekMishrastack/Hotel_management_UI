@@ -1,0 +1,40 @@
+<div class="center-form">
+  <h2>Enter Details to Register</h2>
+  <form [formGroup]="loginform" (ngSubmit)="Login(loginform)"class="custom-form">
+   
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+      style="margin-left: 16px;"
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email"
+        class="form-control"
+      />
+      <div class="error" *ngIf="loginform.get('email')?.invalid && loginform.get('email')?.touched">
+        Please input your email!
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+       
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Enter your password"
+        class="form-control"
+      />
+      <div class="error" *ngIf="loginform.get('password')?.invalid && loginform.get('password')?.touched">
+        Please input your password!
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button type="submit" [disabled]="!loginform.valid" class="btn btn-primary">Login</button>
+      <!-- <button type="button" class="btn btn-secondary" routerLink="/">Back to Login</button> -->
+    </div>
+  </form>
+</div>
